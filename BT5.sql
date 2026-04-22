@@ -1,0 +1,16 @@
+
+CREATE TABLE VI_TIEN (
+    MaVi INT PRIMARY KEY AUTO_INCREMENT,          
+    MaKhachHang VARCHAR(50) NOT NULL UNIQUE,     
+    SoDu DECIMAL(18,2) DEFAULT 0,                
+    CONSTRAINT CHK_Tien CHECK (SoDu >= 0)         
+);
+
+CREATE TABLE GIAO_DICH (
+    MaGiaoDich INT PRIMARY KEY AUTO_INCREMENT, 
+    MaVi INT NOT NULL,                          
+    SoTien DECIMAL(18,2) NOT NULL,                
+    NgayGiaoDich DATETIME DEFAULT CURRENT_TIMESTAMP, 
+    CONSTRAINT CHK_SoTien CHECK (SoTien > 0),
+    CONSTRAINT FK_GiaoDich_Vi FOREIGN KEY (MaVi) REFERENCES VI_TIEN(MaVi)
+);
